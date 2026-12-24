@@ -1,0 +1,5 @@
+row,problem,suggestion
+4,duplicate SKU,Compare with row 2 and assign a unique SKU
+4,missing price,Enter an amount such as 12.50
+5,invalid decimal,Use unsigned digits with up to two decimal places
+6,invalid decimal,Use unsigned digits with up to two decimal places

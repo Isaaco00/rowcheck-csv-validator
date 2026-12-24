@@ -1,0 +1,10 @@
+good.csv | 0 issue(s) | exit 0
+Row 4 | duplicate SKU | Compare with row 2 and assign a unique SKU
+Row 4 | missing price | Enter an amount such as 12.50
+Row 5 | invalid decimal | Use unsigned digits with up to two decimal places
+Row 6 | invalid decimal | Use unsigned digits with up to two decimal places
+broken.csv | 4 issue(s) | exit 1
+Row 1 | header mismatch | Use each once: SKU, Price, Title
+alternate.csv | 1 issue(s) | exit 1
+alternate.csv | 0 issue(s) | exit 0
+PASS byte comparisons and blocked source overwrite
