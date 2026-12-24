@@ -1,13 +1,18 @@
-# RowCheck | Python product import validator
+# RowCheck · CSV preflight
 
-Project 02 of 20 · Personal Squarespace portfolio demonstration
+[Brief](BRIEF.md) · [Run log](BUILD-LOG.md) · [Checks](QA.md) · [Portfolio](UPWORK.md)
 
-**Status** — Brief prepared. Implementation, testing and deployment are pending.
+Use Python 3.12.16 and the standard library. From the repository root run
 
-## Build brief and acceptance criteria
+```sh
+python rowcheck.py samples/good.csv
+python rowcheck.py samples/broken.csv --report findings.csv
+python rowcheck.py samples/alternate.csv --mapping samples/map.json
+python test.py
+```
 
-Build a Python CLI for Squarespace product CSV preparation. Support a configurable header map, UTF-8 BOM, quoted fields and leading-zero SKUs. Report duplicate SKUs, missing prices, invalid decimals and header mismatches with row numbers and suggested fixes. Deliver good and broken fixtures plus CSV and terminal reports. Verify a clean exit on valid input, nonzero exit on errors and an unchanged source file. Document the sample schema and any unverified import assumptions.
+The second command intentionally returns 1. Use a fresh report filename each time. Exit 0 means no detected issues, 1 means data issues and 2 means invocation, file or configuration error. Review the [sample report](evidence/brokenFalse.csv) alongside the [source](samples/broken.csv). Fix a working copy, then rerun.
 
-## Development record
+The sample schema has exactly SKU, Title and Price, in any order. Edit [the mapping](samples/map.json) to rename all three columns. Use UTF-8 with optional BOM, commas and double quotes. SKU comparison trims outside whitespace, preserves case and treats 0007 and 7 separately. Title must be present as a column but its values are unchecked. Prices allow zero and up to two decimal digits after a dot. Row numbers are physical starting lines, including the header. A header mismatch stops field checks.
 
-Keep source, fixtures, tests, BUILD-LOG.md, QA.md, evidence and UPWORK.md in this independent repository. Record the actual test results and distinguish a standalone demonstration from a verified native installation.
+For a Squarespace workflow, copy these three columns to a staging CSV as text. Apply corrections back to the complete working template. Check the [official import instructions](https://support.squarespace.com/hc/en-us/articles/115000378108-Importing-products-from-a-csv) and use a private test store before importing anything. This simplified schema is for review only. Variants, required store fields, price rules, currency, SKU uniqueness across existing products and platform acceptance remain unverified. No credentials or site changes. Discard reports to roll back.
