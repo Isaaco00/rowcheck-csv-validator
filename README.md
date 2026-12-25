@@ -1,5 +1,12 @@
 # RowCheck · CSV preflight
 
+## Clean a product CSV
+
+Import a catalogue with SKU and Price columns. Keep extra columns, fix whitespace and currency formatting, and quarantine every duplicate before importing. Review store-specific headers separately.
+
+Download [workbench.html](workbench.html) and open it in a current browser. Replace the example, review the results and use the export button or Print / PDF. Save project stores inputs in local JSON. Keep files private and reselect any media when reopening. No upload or server sync. The original demo remains available independently.
+
+
 [Brief](BRIEF.md) · [Run log](BUILD-LOG.md) · [Checks](QA.md) · [Portfolio](UPWORK.md)
 
 Use Python 3.12.16 and the standard library. From the repository root run

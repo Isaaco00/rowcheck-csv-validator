@@ -10,3 +10,8 @@ Run python test.py from the repository root. [Terminal evidence](evidence/termin
 |Same file with mapping|0, clean|[CSV](evidence/alternateTrue.csv)|
 
 All byte comparisons passed. Attempting to use the source as report returned 2 and preserved its bytes. Negative fixtures behaved as specified. No store import attempted.
+
+
+## Offline tool · 25 December 2026
+
+Run `CHROME=/path/to/chromium python test_workbench.py` with Python 3 and Playwright. [Inputs](test-case.json) · [Results](evidence/workbench.txt). Desktop checks include the first download and A4 print buffer. Viewports are simulated. No live platform tests for this addition.
